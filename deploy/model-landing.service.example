@@ -1,0 +1,13 @@
+[Unit]
+Description=Model landing
+After=network.target
+[Service]
+User=model-landing
+WorkingDirectory=/srv/model-landing
+EnvironmentFile=/etc/model-landing/model-landing.env
+ExecStart=/usr/bin/node /srv/model-landing/app/src/server.js
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
