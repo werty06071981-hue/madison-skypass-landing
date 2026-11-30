@@ -131,4 +131,4 @@ async function route(req, res) {
 }
 
 const server = http.createServer((req, res) => route(req, res).catch(() => json(res, 500, {error:'internal'})));
-server.listen(PORT, '127.0.0.1', () => console.log(JSON.stringify({service:'model-landing', port:PORT, env:env.NODE_ENV || 'development'})));
+server.listen(PORT, '0.0.0.0', () => console.log(JSON.stringify({service:'model-landing', port:PORT, env:env.NODE_ENV || 'development'})));
